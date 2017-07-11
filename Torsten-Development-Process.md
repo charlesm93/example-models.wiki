@@ -1,0 +1,61 @@
+This page contains a few tips to get started as a Torsten contributor. As much as possible, we try to follow the Stan development process, which is described on this page: https://github.com/stan-dev/stan/wiki/Developer-process-overview.
+
+## Request Feature and Report Issues
+Users can report an issue or request a new feature by raising an issue on the appropriate GitHub repo. Torsten lives in three repos:
+* Math Code: https://github.com/charlesm93/math
+* Stan Code: https://github.com/charlesm93/stan
+* Examples: https://github.com/charlesm93/example-models/PKPD/torsten
+
+I encourage users to first raise issues on the example repo. We can then look for a fix. If there is indeed a bug with Torsten or a new desirable features, you should raise an issue on the math repo.
+
+The _torsten-master_ branch directs you to the last release. The _torsten-develop_ branch corresponds to the most recent functional branch (i.e. all unit tests pass). The branches may be out of synch. For example, a function may exist in C++, i.e. on math, but may not be exposed to Stan yet, nor reported in the user manual. Note the _master_ and _develop_ branches will not have torsten files, but will direct you to some version of the original Stan code.
+
+To run the unit tests in math, from the `math` repo:
+`./runTests.py test/unit/math/torsten/`
+
+From the `stan` repo:
+`./runTests.py src/test/unit/lang/parser/torsten_functions_test.cpp`
+
+There are currently no unit tests in the example repo. We may get to it later, but if the unit tests in the math and stan repo do their job, we shouldn't need more than that.
+
+## Contributing to Torsten
+After raising an issue and coming up with a design, create a new branch from _develop_. Use a descriptive name. For example, for issue #29 _Steady State Solution for General Compartment Model_, I created a branch called `issue-29-general-SS`. You can create a new branch on the GitHub webpage or after cloning the repo on your local machine. 
+
+### Practical gitHub
+Open a terminal window.
+To clone: `git clone <url>`.
+View branch you're on: `git branch`
+Change branch `git checkout <branch_name>`
+
+Once you've made some changes, you can monitor which files have been modified using `git status`. Before doing a commit, you need to specify which files you are going to stage for the commit:
+* `git add <file_name>`
+* `git add *`
+
+You can unstage a file using `git rm <file_name>`.
+After staging the files you wish to add, use `git commit -m '<descriptive title of the commit>'`.
+You can then push your local changes to the gitHub cloud: `git push`.
+
+To get your local version of the repo up to date with what is online: `git pull`.
+
+The repos torsten lives on are forked versions of Stan. Every so often, we want to get up to speed with Stan's core. To do this, we update the _develop_ branch on our forked repo using the parent repo: `git pull parent develop`. Git will then ask for a commit message. We can then create a pull request to merge to updated _develop_ branch into _torsten-develop_.
+
+### Coding in C++ for Stan
+Here are some helpful resources:
+* https://github.com/stan-dev/stan/wiki/Contributing-New-Functions-to-Stan
+* https://arxiv.org/abs/1509.07164
+
+Half of the work is coding the unit tests. The torsten ones are located under `test/unit/math/torsten/`. There are some intermediate unit tests which I use during the development process. These are located in directories under `torsten`. Unit tests should make sure:
+1. functions produce the desired output given various inputs
+2. the gradients with respect to the parameters of interest gets properly computed 
+3. the function produces helpful error messages and throws exceptions when needed
+
+(1.) is straightforward, though it's not easy to anticipate every use case. As a result, the unit tests usually grow with time, especially as bugs get fixed. (2) can be done using the code in `util_*.hpp`, which compares automatic diff to finite diff. This is also a great way to test if the code can handle variables of the type `stan::math::var`. (3) I haven't implemented in torsten yet, but the stan math library has plenty of examples.
+
+### Pull Request
+We can submit a pull request once:
+* all the unit tests in torsten pass
+* the `make cpplint` test passes (checks if coding standard have been met. Makes for more standardized and clearer code).
+* you have declared the author and a license for the code.
+
+ 
+
