@@ -6,15 +6,23 @@ Users can report an issue or request a new feature by raising an issue on the ap
 * Stan Code: https://github.com/charlesm93/stan
 * Examples: https://github.com/charlesm93/example-models/PKPD/torsten
 
-I encourage users to first raise issues on the example repo. We can then look for a fix. If there is indeed a bug with Torsten or a new desirable feature, you should raise an issue on the math repo.
+I encourage users to first raise issues on the example repo. We can then look for a fix. If we find there is indeed a bug with Torsten or a new desirable feature, you should raise an issue on the math repo.
+
+### Main Branches in Torsten
 
 The _torsten-master_ branch directs you to the lastest release. The _torsten-develop_ branch corresponds to the most recent functional branch (i.e. all unit tests pass). The branches may be out of synch. For example, a function may exist on math, but may not be exposed to Stan yet, nor reported in the user manual. Note the _master_ and _develop_ branches will not have torsten files, but will direct you to some version of the original Stan code.
+
+### Unit Tests
 
 To run the unit tests in math, from the `math` repo:
 `./runTests.py test/unit/math/torsten/`
 
 From the `stan` repo:
 `./runTests.py src/test/unit/lang/parser/torsten_functions_test.cpp`
+
+`stan` is not a stand-alone repo and depends on `math`. Under `stan` you should have the directory `lib/stan_math_2.15.0` that contains the math repo (if it's not there, create it!). That is, build math inside `\lib` and rename it `stan_math_2.15.0`. The name of the repo depends on the version of Stan, which in turn depends on the version of Torsten. For instance, Torsten v0.82 is compatible with Stan 2.14.0, whereas the current development version of Torsten (v0.83-beta) works with Stan 2.15.0. This further implies there needs to be some compatibility between your stan and math repo. For instance, stan at torsten-develop may not work with math at torsten-master. If both repos are at torsten-develop, the unit tests should always compile.
+
+We've had an issue in the past with the make file which gets called by `./runTests.py`, and found it helpful to look at the compiler the makefile calls. Switching from g++ to clang++ did the trick for a colleague of mine. 
 
 There are currently no unit tests in the example repo. We may get to it later, but if the unit tests in the math and stan repo do their job, we shouldn't need more than that.
 
