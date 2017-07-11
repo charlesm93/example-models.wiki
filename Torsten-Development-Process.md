@@ -39,7 +39,7 @@ To get your local version of the repo up to date with what is online: `git pull`
 
 The repos torsten lives on are forked versions of Stan. Every so often, we want to get up to speed with Stan's core. To do this, we update the _develop_ branch on our forked repo using the parent repo: `git pull parent develop`. Git will then ask for a commit message. We can then create a pull request to merge to updated _develop_ branch into _torsten-develop_.
 
-### Coding in C++ for Stan
+### Coding in the math repo
 Here are some helpful resources:
 * https://github.com/stan-dev/stan/wiki/Contributing-New-Functions-to-Stan
 * https://arxiv.org/abs/1509.07164
@@ -56,6 +56,3 @@ We can submit a pull request once:
 * all the unit tests in torsten pass
 * the `make cpplint` test passes (checks if coding standard have been met. Makes for more standardized and clearer code).
 * you have declared the author and a license for the code.
-
- 
-
